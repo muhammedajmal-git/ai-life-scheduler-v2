@@ -252,6 +252,7 @@ class AIChatHistoryView(APIView):
 class AIChatView(APIView):
 
     permission_classes = [IsAuthenticated]
+    throttle_scope = "ai"
 
     def post(self, request):
 
@@ -376,6 +377,7 @@ GUIDELINES:
 
 class GenerateAILifePlanView(APIView):
     permission_classes = [IsAuthenticated]
+    throttle_scope = "ai"
 
     def post(self, request):
         profile, _ = LifeProfile.objects.get_or_create(user=request.user)
