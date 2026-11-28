@@ -1,0 +1,338 @@
+/* ==========================================================================
+   3D VISUAL COMPONENTS & SPATIAL INTERACTION PRIMITIVES
+   GPU-accelerated CSS 3D depth, floating AI Core orb, 3D icons, Empty states
+   ========================================================================== */
+
+.tilt-3d-wrapper {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+/* Layered 3D Isometric Icon Tile */
+.icon-3d-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 6px rgba(16, 24, 43, 0.14),
+    0 8px 18px rgba(16, 24, 43, 0.1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.icon-3d-tile::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 58%);
+  pointer-events: none;
+}
+
+.icon-3d-tile.sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+
+.icon-3d-tile.md {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.icon-3d-tile.lg {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+}
+
+.icon-3d-tile.green {
+  background: linear-gradient(135deg, #EAF8EE 0%, #C8F0D2 100%);
+  color: #257D31;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(69, 182, 83, 0.2),
+    0 10px 20px rgba(69, 182, 83, 0.16);
+}
+
+.icon-3d-tile.navy {
+  background: linear-gradient(135deg, #1E293B 0%, #10182B 100%);
+  color: #45B653;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.35),
+    0 10px 22px rgba(16, 24, 43, 0.24);
+}
+
+.icon-3d-tile.blue {
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  color: #2563EB;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(37, 99, 235, 0.16),
+    0 10px 20px rgba(37, 99, 235, 0.14);
+}
+
+.icon-3d-tile.amber {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FDE68A 100%);
+  color: #D97706;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(217, 119, 6, 0.18),
+    0 10px 20px rgba(245, 158, 11, 0.16);
+}
+
+.icon-3d-tile.cyan {
+  background: linear-gradient(135deg, #ECFEFF 0%, #BAE6FD 100%);
+  color: #0284C7;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(2, 132, 199, 0.16),
+    0 10px 20px rgba(14, 165, 233, 0.16);
+}
+
+.icon-3d-tile.purple {
+  background: linear-gradient(135deg, #F5F3FF 0%, #DDD6FE 100%);
+  color: #7C3AED;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(124, 58, 237, 0.16),
+    0 10px 20px rgba(139, 92, 246, 0.15);
+}
+
+/* ==========================================================================
+   AI ORB 3D (Multi-axis spatial CSS orbital core)
+   ========================================================================== */
+
+.ai-orb-3d-scene {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  perspective: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ai-orb-3d-scene.compact {
+  width: 78px;
+  height: 78px;
+}
+
+.ai-orb-halo {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(69, 182, 83, 0.36) 0%, rgba(16, 24, 43, 0) 72%);
+  filter: blur(12px);
+  animation: orbPulse 4s ease-in-out infinite;
+}
+
+.ai-orb-sphere {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, #86EFAC 0%, #45B653 38%, #10182B 88%);
+  box-shadow:
+    inset -8px -10px 18px rgba(0, 0, 0, 0.65),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.45),
+    0 0 28px rgba(69, 182, 83, 0.45);
+  z-index: 3;
+  animation: orbFloat 5s ease-in-out infinite;
+}
+
+.ai-orb-3d-scene.compact .ai-orb-sphere {
+  width: 36px;
+  height: 36px;
+}
+
+.ai-orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.8px solid rgba(69, 182, 83, 0.55);
+  box-shadow: 0 0 12px rgba(69, 182, 83, 0.25);
+  transform-style: preserve-3d;
+}
+
+.ai-orb-ring.ring-1 {
+  width: 120px;
+  height: 120px;
+  border-top-color: #86EFAC;
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+  transform: rotateX(68deg) rotateY(-18deg);
+  animation: ringSpin1 8s linear infinite;
+}
+
+.ai-orb-ring.ring-2 {
+  width: 138px;
+  height: 138px;
+  border-color: rgba(255, 255, 255, 0.24);
+  border-right-color: #45B653;
+  transform: rotateX(58deg) rotateY(42deg);
+  animation: ringSpin2 11s linear infinite reverse;
+}
+
+.ai-orb-3d-scene.compact .ai-orb-ring.ring-1 {
+  width: 64px;
+  height: 64px;
+}
+
+.ai-orb-3d-scene.compact .ai-orb-ring.ring-2 {
+  width: 74px;
+  height: 74px;
+}
+
+.ai-orb-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #86EFAC;
+  box-shadow: 0 0 10px #45B653;
+}
+
+.ai-orb-particle.p1 {
+  top: 18px;
+  right: 24px;
+  animation: particleBob 3.6s ease-in-out infinite;
+}
+
+.ai-orb-particle.p2 {
+  bottom: 22px;
+  left: 20px;
+  width: 5px;
+  height: 5px;
+  background: #FFFFFF;
+  animation: particleBob 4.2s ease-in-out infinite 0.7s;
+}
+
+.ai-orb-particle.p3 {
+  top: 50%;
+  left: 6px;
+  width: 4px;
+  height: 4px;
+  animation: particleBob 3.2s ease-in-out infinite 1.2s;
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ringSpin1 {
+  from {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes ringSpin2 {
+  from {
+    transform: rotateX(58deg) rotateY(42deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(58deg) rotateY(42deg) rotateZ(360deg);
+  }
+}
+
+@keyframes particleBob {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.25);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   3D ILLUSTRATED EMPTY STATE
+   ========================================================================== */
+
+.empty-state-3d {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1.5px dashed #CBD5E1;
+  border-radius: 20px;
+  padding: 46px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-xs);
+}
+
+.empty-state-3d-visual {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 35%, #EAF8EE 0%, #F6F8FC 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.95),
+    0 14px 28px rgba(16, 24, 43, 0.08);
+  animation: orbFloat 5.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.empty-state-3d-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.empty-state-3d h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #10182B;
+}
+
+.empty-state-3d p {
+  margin: 0;
+  max-width: 410px;
+  font-size: 0.9rem;
+  color: #64748B;
+  line-height: 1.55;
+}
+
+@media (max-width: 768px) {
+  .tilt-3d-wrapper {
+    transform: none !important;
+  }
+  .empty-state-3d-visual {
+    width: 106px;
+    height: 106px;
+  }
+}

@@ -1,0 +1,148 @@
+.goals-form {
+  width: 100%;
+}
+
+.goals-intro {
+  margin-bottom: 28px;
+}
+
+.goals-intro h3 {
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.goals-intro p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.goals-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.goals-group label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.goals-group input,
+.goals-group textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.goals-group input {
+  height: 44px;
+  padding: 0 13px;
+}
+
+.goals-group textarea {
+  padding: 12px 13px;
+  resize: vertical;
+  min-height: 95px;
+  line-height: 1.5;
+}
+
+.goals-group input::placeholder,
+.goals-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.goals-group input:focus,
+.goals-group textarea:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.goals-group small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.goals-full {
+  grid-column: 1 / -1;
+}
+
+.goals-actions {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.goals-back,
+.goals-next {
+  min-width: 125px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.goals-back {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+}
+
+.goals-back:hover {
+  background: #f8fafc;
+}
+
+.goals-next {
+  border: 0;
+  background: #4caf50;
+  color: #ffffff;
+}
+
+.goals-next:hover:not(:disabled) {
+  background: #43a047;
+}
+
+.goals-next:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .goals-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .goals-full {
+    grid-column: auto;
+  }
+
+  .goals-actions {
+    flex-direction: column-reverse;
+  }
+
+  .goals-back,
+  .goals-next {
+    width: 100%;
+  }
+}

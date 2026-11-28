@@ -1,0 +1,160 @@
+.health-form {
+  width: 100%;
+}
+
+.health-intro {
+  margin-bottom: 28px;
+}
+
+.health-intro h3 {
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.health-intro p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.health-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.health-group label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.health-group input,
+.health-group select {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #ffffff;
+  color: #0f172a;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition: 0.2s ease;
+}
+
+.health-group input::placeholder {
+  color: #94a3b8;
+}
+
+.health-group input:focus,
+.health-group select:focus {
+  border-color: #4caf50;
+
+  box-shadow:
+    0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.health-group select {
+  cursor: pointer;
+}
+
+.health-group small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.health-full {
+  grid-column: 1 / -1;
+  max-width: 50%;
+}
+
+.health-actions {
+  margin-top: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.health-back,
+.health-next {
+  min-width: 125px;
+  height: 42px;
+
+  padding: 0 18px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.health-back {
+  border: 1px solid #cbd5e1;
+
+  background: #ffffff;
+
+  color: #475569;
+}
+
+.health-back:hover {
+  background: #f8fafc;
+}
+
+.health-next {
+  border: 0;
+
+  background: #4caf50;
+
+  color: #ffffff;
+}
+
+.health-next:hover:not(:disabled) {
+  background: #43a047;
+}
+
+.health-next:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .health-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .health-full {
+    grid-column: auto;
+    max-width: none;
+  }
+
+  .health-actions {
+    flex-direction: column-reverse;
+  }
+
+  .health-back,
+  .health-next {
+    width: 100%;
+  }
+}
